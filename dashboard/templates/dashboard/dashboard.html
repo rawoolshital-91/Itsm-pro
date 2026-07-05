@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4 fw-bold">
+    📊 ITSM Dashboard
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <a href="{% url 'assets:device_list' %}" class="text-decoration-none">
+            <div class="card text-white bg-primary shadow h-100">
+                <div class="card-body text-center">
+                    <h1>🖥️</h1>
+                    <h5>Total Assets</h5>
+                    <h2 class="fw-bold">{{ total_assets }}</h2>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'incidents:incident_list' %}" class="text-decoration-none">
+            <div class="card text-white bg-danger shadow h-100">
+                <div class="card-body text-center">
+                    <h1>🚨</h1>
+                    <h5>Open Incidents</h5>
+                    <h2 class="fw-bold">{{ open_incidents }}</h2>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'changes:change_list' %}" class="text-decoration-none">
+            <div class="card text-dark bg-warning shadow h-100">
+                <div class="card-body text-center">
+                    <h1>🔄</h1>
+                    <h5>Pending Changes</h5>
+                    <h2 class="fw-bold">{{ pending_changes }}</h2>
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}
+Change Management
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Change Management</h2>
+
+    <a href="{% url 'changes:change_create' %}"
+       class="btn btn-primary">
+
+        + Create Change
+
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Title</th>
+            <th>Problem</th>
+            <th>Risk</th>
+            <th>Status</th>
+            <th>Scheduled</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for change in changes %}
+
+        <tr>
+
+            <td>{{ change.title }}</td>
+
+            <td>{{ change.problem }}</td>
+
+            <td>{{ change.get_risk_level_display }}</td>
+
+            <td>{{ change.get_status_display }}</td>
+
+            <td>{{ change.scheduled_time|date:"M d, Y H:i" }}</td>
+
+            <td>
+
+                <a href="{% url 'changes:change_update' change.id %}"
+                   class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a href="{% url 'changes:change_delete' change.id %}"
+                   class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="6"
+                class="text-center">
+
+                No change requests found.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

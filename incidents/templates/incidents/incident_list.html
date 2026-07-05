@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}
+Incident Management
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            🚨 Incident Management
+        </h2>
+
+        <p class="text-muted mb-0">
+            Track and manage IT incidents efficiently.
+        </p>
+
+    </div>
+
+    <a href="{% url 'incidents:incident_create' %}"
+       class="btn btn-primary shadow-sm">
+
+        + Create Incident
+
+    </a>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover table-striped align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th class="text-center">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for incident in incidents %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+
+                            {{ incident.title }}
+
+                        </td>
+
+                        <td>
+
+                            {% if incident.priority == "HIGH" %}
+
+                                <span class="badge bg-danger">
+                                    {{ incident.get_priority_display }}
+                                </span>
+
+                            {% elif incident.priority == "MEDIUM" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ incident.get_priority_display }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-success">
+                                    {{ incident.get_priority_display }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if incident.status == "OPEN" %}
+
+                                <span class="badge bg-danger">
+                                    {{ incident.get_status_display }}
+                                </span>
+
+                            {% elif incident.status == "IN_PROGRESS" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ incident.get_status_display }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-success">
+                                    {{ incident.get_status_display }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {{ incident.created_at|date:"M d, Y H:i" }}
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'incidents:incident_update' incident.id %}"
+                               class="btn btn-warning btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <a href="{% url 'incidents:incident_delete' incident.id %}"
+                               class="btn btn-danger btn-sm">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5"
+                            class="text-center py-4">
+
+                            <h5 class="text-muted">
+                                No incidents found
+                            </h5>
+
+                            <p class="text-muted mb-3">
+                                Create your first incident to begin tracking issues.
+                            </p>
+
+                            <a href="{% url 'incidents:incident_create' %}"
+                               class="btn btn-primary btn-sm">
+
+                                + Create Incident
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
