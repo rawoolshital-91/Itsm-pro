@@ -350,17 +350,35 @@ http://127.0.0.1:8000/
 
 ---
 
-# Screenshots
+## 📸 Screenshots
 
-Recommended screenshots for GitHub:
+### 🔐 Login
 
-- Login
-- Dashboard
-- Asset Inventory
-- Incident Management
-- Change Management
-- Swagger Documentation
+![Login](screenshots/login.png)
 
+---
+
+### 📊 Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+---
+
+### 💻 Asset Management
+
+![Assets](screenshots/assets.png)
+
+---
+
+### 🚨 Incident Management
+
+![Incidents](screenshots/incidents.png)
+
+---
+
+### 🔄 Change Management
+
+![Changes](screenshots/changes.png)
 ---
 
 # Learning Outcomes
